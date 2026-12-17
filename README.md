@@ -14,6 +14,9 @@ ingredients straight to your shopping list — with a one-tap path into the iOS
   sort by time or alphabetically.
 - **Recipe pages** — every recipe is a real page with its own URL, so it can be
   shared, bookmarked, and opened from the phone's back button.
+- **Edit in place** — the pencil on any recipe page opens its fields prefilled;
+  save changes and the page updates straight away. Needs the same catalog key
+  as adding and deleting.
 - **Servings scaler** — scale a recipe up or down and every quantity
   recalculates, rendered as proper fractions (`1½ cup`).
 - **Cook mode** — tick off steps as you go, and keep the screen awake while
@@ -154,6 +157,11 @@ you start if you're typing one out by hand.
 | **Text** | Heuristic — worth a look in the form |
 | **Form** | Exact |
 | **Paste JSON** (separate tab) | Validated, with per-recipe errors |
+
+To change a recipe that's already saved, open it and tap the pencil. The form is
+the same fields, prefilled; the ID stays fixed (it's the recipe's URL), and
+saving replaces the stored recipe. It uses the same session cookie as adding and
+deleting, so the key is only asked for if this device hasn't signed in yet.
 
 **Save to catalog** writes to the database and the recipe shows up straight
 away. There's no JSON to generate or commit — that button existed when the

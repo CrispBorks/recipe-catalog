@@ -4,6 +4,7 @@ import {
   CheckIcon,
   Loader2Icon,
   MinusIcon,
+  PencilIcon,
   PlusIcon,
   PrinterIcon,
   Share2Icon,
@@ -28,6 +29,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Skeleton } from "@/components/ui/skeleton";
 import { BackLink, PageShell, SiteFooter } from "@/components/page-shell";
 import { CatalogKeyPrompt } from "@/components/catalog-key-prompt";
+import { RecipeEditor } from "@/components/recipe-editor";
 import { SegmentedControl } from "@/components/segmented-control";
 import { useRecipes } from "@/hooks/use-recipes";
 import {
@@ -57,6 +59,12 @@ export function RecipePage() {
   const [selected, setSelected] = React.useState<Set<number>>(new Set());
   const [doneSteps, setDoneSteps] = React.useState<Set<number>>(new Set());
   const [unitSystem, setUnitSystem] = useUnitSystem();
+  const [editing, setEditing] = React.useState(false);
+
+  // Navigating to a different recipe shouldn't carry an open editor with it.
+  React.useEffect(() => {
+    setEditing(false);
+  }, [id]);
 
   // Nothing starts ticked: "add all" is one tap away, so pre-selecting
   // everything only creates work for anyone who wants a subset.
@@ -148,11 +156,40 @@ export function RecipePage() {
     }
   };
 
+  if (editing) {
+    return (
+      <PageShell width="reading" footer={<SiteFooter />}>
+        <div className="pt-9 pb-5">
+          <BackLink />
+        </div>
+        <h1 className="display text-[30px] leading-none font-semibold">
+          Edit recipe
+        </h1>
+        <p className="mt-3 mb-8 max-w-[60ch] text-[14px] text-muted-foreground">
+          Changes replace the saved recipe on every device.
+        </p>
+        <RecipeEditor
+          recipe={recipe}
+          onCancel={() => setEditing(false)}
+          onSaved={() => setEditing(false)}
+        />
+      </PageShell>
+    );
+  }
+
   return (
     <PageShell width="reading" footer={<SiteFooter />}>
       <div className="no-print flex items-center justify-between gap-3 pt-9 pb-5">
         <BackLink />
         <div className="flex items-center gap-1">
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={() => setEditing(true)}
+            aria-label="Edit recipe"
+          >
+            <PencilIcon />
+          </Button>
           <Button variant="ghost" size="icon" onClick={share} aria-label="Share recipe">
             <Share2Icon />
           </Button>
